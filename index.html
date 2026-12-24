@@ -26,6 +26,9 @@ li span{flex:1;overflow-wrap:anywhere}li b{display:block;font-weight:600}li smal
 li i{font-style:normal;font-size:14px;color:var(--dim);flex:none}li svg{flex:none;width:34px;height:34px}
 li i.Fav,li i.Likes{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:#ff6b5e;color:#2b0f1f}li i.Likes{background:#f3c6d3}
 #p button[aria-pressed=true]{background:#ff6b5e;color:#2b0f1f}
+/* Phone with Chrome's "Desktop site" on: same layout as the phone view, zoomed to fill the wide page */
+.big .c input{flex-basis:100%}.big .c select,.big .c button{flex:1 1 140px}
+.big #p .w{flex-wrap:wrap}.big #f{flex:1 0 100%;order:-1}.big #p button{flex:1}.big h1{font-size:32px}
 </style></head><body>
 <header><div class="w"><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#25101c"/><g fill="#ff6b5e"><rect x="109" y="169" width="30" height="72" rx="15"/><rect x="153" y="133" width="30" height="160" rx="15"/><rect x="197" y="139" width="30" height="200" rx="15"/><rect x="241" y="173" width="30" height="206" rx="15"/><rect x="285" y="139" width="30" height="200" rx="15"/><rect x="329" y="133" width="30" height="160" rx="15"/><rect x="373" y="169" width="30" height="72" rx="15"/></g></svg>My song player</h1><p>Tap a song to play it. When it ends, the next one starts.</p>
 <div class="c"><input id="q" type="search" placeholder="Find a song or artist" aria-label="Find a song or artist"><select id="t" aria-label="Show"><option value="">All songs</option><option value="Fav">Fav</option><option value="Likes">Likes</option></select><select id="a" aria-label="Artist"></select><select id="s" aria-label="Sort by"><option value="a">Artist A to Z</option><option value="t">Song A to Z</option><option value="d">Recently added</option></select><button id="k" disabled>Clear filters</button></div></div></header>
@@ -710,9 +713,13 @@ window.onSpotifyIframeApiReady=api=>{ready();api.createController($('f').firstEl
 $('l').addEventListener('click',v=>{const b=v.target.closest('button');if(b)play(b.parentNode.dataset.k)});
 $('b').onclick=()=>step(-1);$('x').onclick=()=>step(1);
 draw();
+// A phone in "Desktop site" mode reports a page about 980px wide on a tall touch screen. Zoom it back to phone size.
+const big=()=>{const r=document.documentElement,w=r.clientWidth,on=matchMedia('(pointer:coarse)').matches&&screen.height>screen.width*1.65&&w>=800;
+ r.classList.toggle('big',on);document.body.style.zoom=on?w/(screen.width<=500?screen.width:412):''};
 // Small screens: let the title scroll away and keep only the search and filters in view.
-const stick=()=>{const t=document.querySelector('header'),c=t.querySelector('.c'),hide=innerWidth<=800||innerHeight<=600?c.getBoundingClientRect().top-t.getBoundingClientRect().top-14:0;
- t.style.top=-hide+'px';document.body.style.paddingBottom=$('p').offsetHeight+'px';document.documentElement.style.scrollPadding=(t.offsetHeight-hide+8)+'px 0 '+($('p').offsetHeight+8)+'px'};
+const stick=()=>{big();const t=document.querySelector('header'),c=t.querySelector('.c'),T=t.getBoundingClientRect(),z=T.height/t.offsetHeight,
+ hide=innerWidth<=800||innerHeight<=600||document.documentElement.classList.contains('big')?(c.getBoundingClientRect().top-T.top)/z-14:0;
+ t.style.top=-hide+'px';document.body.style.paddingBottom=$('p').offsetHeight+'px';document.documentElement.style.scrollPadding=(t.offsetHeight-hide+8)*z+'px 0 '+($('p').offsetHeight+8)*z+'px'};
 new ResizeObserver(stick).observe(document.querySelector('header'));new ResizeObserver(stick).observe($('p'));addEventListener('resize',stick);
 }
 </script>

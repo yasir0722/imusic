@@ -24,7 +24,7 @@ li.on{background:var(--line)}
 @media(max-width:600px){#p .w{flex-wrap:wrap}#f{flex:1 0 100%;order:-1}#p button{flex:1;padding:0 4px}}
 li span{flex:1;overflow-wrap:anywhere}li b{display:block;font-weight:600}li small{font-size:14px;color:var(--dim)}
 li i{font-style:normal;font-size:14px;color:var(--dim);flex:none}li svg{flex:none;width:34px;height:34px}
-li .tg{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}li .tg i{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:#ff6b5e;color:#2b0f1f}li i.Likes{background:#f3c6d3}li i.Linkin-Park{background:#cfc4f5}li i.Spider-Verse{background:#8fd0f5}li i.Nasyid{background:#a9e2b8}
+li .tg{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}li .tg i{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:#ff6b5e;color:#2b0f1f}li i.Likes{background:#f3c6d3}li i.Hyper-LP{background:#cfc4f5}li i.Spider-Verse{background:#8fd0f5}li i.Nasyid{background:#a9e2b8}
 #p button[aria-pressed=true]{background:#ff6b5e;color:#2b0f1f}
 #np{position:fixed;inset:0;z-index:2;background:var(--bg);overflow:hidden}#np[hidden]{display:none}.np-open{overflow:hidden}
 #bg{position:absolute;inset:-60px;background:center/cover;filter:blur(50px);opacity:.38}
@@ -49,7 +49,7 @@ li .tg{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px
 .big #p .w{flex-wrap:wrap}.big #f{flex:1 0 100%;order:-1}.big #p button{flex:1;padding:0 4px}.big h1{font-size:32px}
 </style></head><body>
 <header><div class="w"><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#25101c"/><g fill="#ff6b5e"><rect x="109" y="169" width="30" height="72" rx="15"/><rect x="153" y="133" width="30" height="160" rx="15"/><rect x="197" y="139" width="30" height="200" rx="15"/><rect x="241" y="173" width="30" height="206" rx="15"/><rect x="285" y="139" width="30" height="200" rx="15"/><rect x="329" y="133" width="30" height="160" rx="15"/><rect x="373" y="169" width="30" height="72" rx="15"/></g></svg>My song player</h1><p>Tap a song to play it. When it ends, the next one starts.</p>
-<div class="c"><input id="q" autocomplete="off" type="search" placeholder="Find a song or artist" aria-label="Find a song or artist"><select id="t" autocomplete="off" aria-label="Show"><option value="">All songs</option><option value="Fav">Fav</option><option value="Likes" selected>Likes</option><option>Linkin Park</option><option>Spider-Verse</option><option>Nasyid</option></select><select id="a" autocomplete="off" aria-label="Artist"></select><select id="s" autocomplete="off" aria-label="Sort by"><option value="a">Artist A to Z</option><option value="t">Song A to Z</option><option value="d">Recently added</option></select><button id="k" disabled>Clear filters</button></div></div></header>
+<div class="c"><input id="q" autocomplete="off" type="search" placeholder="Find a song or artist" aria-label="Find a song or artist"><select id="t" autocomplete="off" aria-label="Show"><option value="">All songs</option><option value="Fav">Fav</option><option value="Likes" selected>Likes</option><option>Hyper LP</option><option>Spider-Verse</option><option>Nasyid</option></select><select id="a" autocomplete="off" aria-label="Artist"></select><select id="s" autocomplete="off" aria-label="Sort by"><option value="a">Artist A to Z</option><option value="t">Song A to Z</option><option value="d">Recently added</option></select><button id="k" disabled>Clear filters</button></div></div></header>
 <main class="w"><p id="n" aria-live="polite"></p><ul id="l"></ul></main>
 <section id="np" role="dialog" aria-label="Now playing" hidden><div id="bg"></div><div class="n"><div class="top"><button id="z" aria-label="Close now playing"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></button><span>Now playing</span></div>
 <div class="g"><div><img id="art" alt=""><h2 id="nt"></h2><p id="na"></p></div><div class="ly"><div class="lh"><h3>Lyrics</h3><p id="lt"></p><button id="w" aria-pressed="false" aria-label="Full screen lyrics"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="grow" d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/><path class="shrink" d="M17 9h-6V3M3 11h6v6M11 9l6-6M9 11l-6 6"/></svg></button></div><div id="ly" tabindex="0" aria-label="Lyrics"></div><small id="ln"></small></div><div><h3>Up next</h3><ul id="u"></ul><p id="um"></p></div></div></div></section>
@@ -57,7 +57,7 @@ li .tg{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px
 <script>
 {
 const D=[["BIRDS OF A FEATHER","Billie Eilish",17,"6dOtVTDdiauQNBQEDOtlAB",["Fav"]],
-["In the End","Linkin Park",175,"60a0Rd6pjrkxjPbaKzXjfq",["Fav","Linkin Park"]],
+["In the End","Linkin Park",175,"60a0Rd6pjrkxjPbaKzXjfq",["Fav","Hyper LP"]],
 ["The Fate of Ophelia","Taylor Swift",70,"53iuhJlwXhSER5J2IYYv1W",["Fav"]],
 ["Dracula (with JENNIE)","Tame Impala, JENNIE",36,"5yvVYFDUpbnjcnRBgjwTzM",["Fav"]],
 ["The Night We Met","Lord Huron",20,"5yJaXWIErrrsjQ3J0eR5aK",["Fav"]],
@@ -120,7 +120,7 @@ const D=[["BIRDS OF A FEATHER","Billie Eilish",17,"6dOtVTDdiauQNBQEDOtlAB",["Fav
 ["Wildest Dreams","Taylor Swift",179,"3fVnlF4pGqWI9flVENcT28",["Fav"]],
 ["You'll Be in My Heart","NIKI",117,"1UPB5rYJ0bzn6mNSoAHrZC",["Fav"]],
 ["Hold On","Chord Overstreet",76,"5vjLSffimiIP26QG5WcN2K",["Fav"]],
-["One More Light","Linkin Park",63,"3xXBsjrbG1xQIm1xv1cKOt",["Fav","Linkin Park"]],
+["One More Light","Linkin Park",63,"3xXBsjrbG1xQIm1xv1cKOt",["Fav","Hyper LP"]],
 ["A Million Dreams","Ziv Zaifman, Hugh Jackman, Michelle Williams",525,"0RoA7ObU6phWpqhlC9zH4Z",["Fav"]],
 ["Goodbyes (feat. Young Thug)","Post Malone, Young Thug",499,"0t3ZvGKlmYmVsDzBJAXK8C",["Fav"]],
 ["Let You Down","NF",357,"52okn5MNA47tk87PeZJLEL",["Fav"]],
@@ -199,7 +199,7 @@ const D=[["BIRDS OF A FEATHER","Billie Eilish",17,"6dOtVTDdiauQNBQEDOtlAB",["Fav
 ["Wait","Maroon 5",324,"3T9CfDxFYqZWSKxd0BhZrb",["Fav"]],
 ["For the First Time","The Script",122,"49kjlZP49LMD1MrrcvXDET",["Fav"]],
 ["Survive","Lewis Capaldi",99,"5vXPLxljVKyHDHuv3kIuKV",["Fav"]],
-["Heavy (feat. Kiiara)","Linkin Park, Kiiara",65,"104buTcnP2AsxqB7U1FIZ4",["Fav","Linkin Park"]],
+["Heavy (feat. Kiiara)","Linkin Park, Kiiara",65,"104buTcnP2AsxqB7U1FIZ4",["Fav","Hyper LP"]],
 ["This I Promise You","*NSYNC",596,"46n2EGFnPC3tzWCN1Aqe26",["Fav"]],
 ["It Is What It Is","Jamie Miller",372,"2kHcMUgIqU3t87wjoGhrd6",["Fav"]],
 ["Heaven","Niall Horan",278,"5FQ77Cl1ndljtwwImdtjMy",["Fav"]],
@@ -236,7 +236,7 @@ const D=[["BIRDS OF A FEATHER","Billie Eilish",17,"6dOtVTDdiauQNBQEDOtlAB",["Fav
 ["twilight zone","Ariana Grande",118,"1UrwJzlNC2oaTlxj1OZmcu",["Fav"]],
 ["Ocean (feat. Khalid)","Martin Garrix, Khalid",114,"3nc420PXjTdBV5TN0gCFkS",["Fav"]],
 ["There for You","Martin Garrix, Troye Sivan",112,"6jA8HL9i4QGzsj6fjoxp8Y",["Fav"]],
-["Battle Symphony","Linkin Park",66,"3FQCJI2t5LTbsRPfYVBSVB",["Fav","Linkin Park"]],
+["Battle Symphony","Linkin Park",66,"3FQCJI2t5LTbsRPfYVBSVB",["Fav","Hyper LP"]],
 ["Someday","OneRepublic",57,"6aDsgHPZsMztSbZernzlF8",["Fav"]],
 ["Little Miss","GIRLSET",52,"24GdDBCqLhHEe2cAFvgUrL",["Fav"]],
 ["Minefields","Faouzia, John Legend",424,"1OU4E4HiVjdak0mL4blVWT",["Fav"]],
@@ -294,7 +294,7 @@ const D=[["BIRDS OF A FEATHER","Billie Eilish",17,"6dOtVTDdiauQNBQEDOtlAB",["Fav
 ["Last Hurrah","Bebe Rexha",280,"0i0wnv9UoFdZ5MfuFGQzMy",["Fav"]],
 ["There's No Way (feat. Julia Michaels)","Lauv, Julia Michaels",277,"3F7bhRhNpY4YKrwa4kGeUz",["Fav"]],
 ["I Love You's","Hailee Steinfeld",101,"60todhJq1ScRkVxFvXTuZF",["Fav"]],
-["Good Goodbye (feat. Pusha T and Stormzy)","Linkin Park, Pusha T, Stormzy",67,"650OeHTLxZAQmb4aEbGmaA",["Fav","Linkin Park"]],
+["Good Goodbye (feat. Pusha T and Stormzy)","Linkin Park, Pusha T, Stormzy",67,"650OeHTLxZAQmb4aEbGmaA",["Fav","Hyper LP"]],
 ["Beautiful Scars","Maximillian",9,"1Hu42ZLWG9dHaVOPiWyEmE",["Fav"]],
 ["Rare","Selena Gomez",559,"7HMmFQsKsljwTw8bS7lu19",["Fav"]],
 ["Lights Down Low","MAX",479,"5A6BJLZArq1MPjsnmcuk5f",["Fav"]],
@@ -317,7 +317,7 @@ const D=[["BIRDS OF A FEATHER","Billie Eilish",17,"6dOtVTDdiauQNBQEDOtlAB",["Fav
 ["Already Gone","Kelly Clarkson",258,"4fq2YUONcgrCJ2SPndSeKC",["Fav"]],
 ["No Promises","Shayne Ward",172,"2GdGb6bdMYoq7EHkmWvb5D",["Fav"]],
 ["colorblind","Mokita",158,"4o3XxiQ9BljY4OU38zanC0",["Fav"]],
-["Nobody Can Save Me","Linkin Park",68,"3dJj6o9o1fRgrojWjailuz",["Fav","Linkin Park"]],
+["Nobody Can Save Me","Linkin Park",68,"3dJj6o9o1fRgrojWjailuz",["Fav","Hyper LP"]],
 ["Young & Alive","Bazzi",51,"2jppfWqd0NmoYK81irH7Gk",["Fav"]],
 ["To Love Somebody","Holly Humberstone",39,"17LuVd2gBc7UvcgZbm1cFV",["Fav"]],
 ["Where'd You Go (feat. Holly Brook & Jonah Matranga)","Fort Minor, Holly Brook, Jonah Matranga",18,"7pAT4dOUzjq8Ziap5ShIqC",["Fav"]],
@@ -619,7 +619,7 @@ const D=[["BIRDS OF A FEATHER","Billie Eilish",17,"6dOtVTDdiauQNBQEDOtlAB",["Fav
 ["It Was Always You","Maroon 5",647,"1zlZxbqrIabWaH3nOJ4HdU",["Likes"]],
 ["Sugar","Maroon 5",648,"5d6Mjuu2uCGRPYpFjGpCX5",["Likes"]],
 ["Animals","Maroon 5",649,"3h4T9Bg8OVSUYa6danHeH5",["Likes"]],
-["Numb","Linkin Park",650,"2nLtzopw4rPReszdYBJU6h",["Likes","Linkin Park"]],
+["Numb","Linkin Park",650,"2nLtzopw4rPReszdYBJU6h",["Likes","Hyper LP"]],
 ["Sweet but Psycho","Ava Max",651,"25sgk305KZfyuqVBQIahim",["Likes"]],
 ["If I Can't Have You","Shawn Mendes",652,"6LsAAHotRLMOHfCsSfYCsz",["Likes"]],
 ["I Don't Care (with Justin Bieber)","Ed Sheeran & Justin Bieber, Justin Bieber",653,"3HVWdVOQ0ZA45FuZGSfvns",["Likes"]],
@@ -628,11 +628,11 @@ const D=[["BIRDS OF A FEATHER","Billie Eilish",17,"6dOtVTDdiauQNBQEDOtlAB",["Fav
 ["Girls Like You (feat. Cardi B) - Cardi B Version","Maroon 5, Cardi B",656,"7fa9MBXhVfQ8P8Df9OEbD8",["Likes"]],
 ["The Snail Is Fast","Ali Theodore, Jordan Yaeger, Sergio Cabral, Yusef Jackson, Alana Da Fonseca, V12, Nomadik",660,"57j9e76wQKW1nG7rF17Vte",["Likes"]],
 ["Sharp Edges","Linkin Park",679,"6c0I7CfL9ziGZN8yYkLppP",["Likes"]],
-["Halfway Right","Linkin Park",680,"1KvyBpAxgllKW7bQb0GYCR",["Likes","Linkin Park"]],
-["Sorry for Now","Linkin Park",681,"34isqXjbTstbYwl2MfdzDq",["Likes","Linkin Park"]],
-["Invisible","Linkin Park",682,"6OocN63GLU7NF0wHdewhID",["Likes","Linkin Park"]],
-["Talking to Myself","Linkin Park",683,"7nAfXgeHfDO50upcOjJOaq",["Likes","Linkin Park"]],
-["BURN IT DOWN","Linkin Park",684,"7oVEtyuv9NBmnytsCIsY5I",["Likes","Linkin Park"]],
+["Halfway Right","Linkin Park",680,"1KvyBpAxgllKW7bQb0GYCR",["Likes","Hyper LP"]],
+["Sorry for Now","Linkin Park",681,"34isqXjbTstbYwl2MfdzDq",["Likes","Hyper LP"]],
+["Invisible","Linkin Park",682,"6OocN63GLU7NF0wHdewhID",["Likes","Hyper LP"]],
+["Talking to Myself","Linkin Park",683,"7nAfXgeHfDO50upcOjJOaq",["Likes","Hyper LP"]],
+["BURN IT DOWN","Linkin Park",684,"7oVEtyuv9NBmnytsCIsY5I",["Likes","Hyper LP"]],
 ["Somebody That I Used To Know","Gotye, Kimbra",685,"1qDrWA6lyx8cLECdZE7TV7",["Likes"]],
 ["Cold","Maroon 5, Future",686,"5NNlUMcOEOdoOIwwaWXv0k",["Likes"]],
 ["Say You Won't Let Go","James Arthur",687,"1Pw5C4N6Fn5E4mGCxmbbVa",["Likes"]],
@@ -655,9 +655,9 @@ const D=[["BIRDS OF A FEATHER","Billie Eilish",17,"6dOtVTDdiauQNBQEDOtlAB",["Fav
 ["Closer","The Chainsmokers, Halsey",704,"7BKLCZ1jbUBVqRi2FVlTVw",["Likes"]],
 ["Heathens","Twenty One Pilots",705,"6i0V12jOa3mr6uu4WYhUBr",["Likes"]],
 ["Kill Em With Kindness","Selena Gomez",706,"7KxhSJOYiqCDclXDBNlFSZ",["Likes"]],
-["LOST IN THE ECHO","Linkin Park",707,"2oNYsdCasRRlz1shXFAz7D",["Likes","Linkin Park"]],
-["POWERLESS","Linkin Park",708,"4zNk347FJz4yDDcjUhJJMI",["Likes","Linkin Park"]],
-["CASTLE OF GLASS","Linkin Park",709,"1r1fPuhj9H4VdXr7OK6FL5",["Likes","Linkin Park"]],
+["LOST IN THE ECHO","Linkin Park",707,"2oNYsdCasRRlz1shXFAz7D",["Likes","Hyper LP"]],
+["POWERLESS","Linkin Park",708,"4zNk347FJz4yDDcjUhJJMI",["Likes","Hyper LP"]],
+["CASTLE OF GLASS","Linkin Park",709,"1r1fPuhj9H4VdXr7OK6FL5",["Likes","Hyper LP"]],
 ["Stressed Out","Twenty One Pilots",717,"3CRDbSIZ4r5MsZ0YwxuEkn",["Likes"]],
 ["Work","Rihanna, Drake",718,"14WWzenpaEgQZlqPq2nk4v",["Likes"]],
 ["Ride","Twenty One Pilots",719,"2Z8WuEywRWYTKe1NybPQEW",["Likes"]],
@@ -679,21 +679,21 @@ const D=[["BIRDS OF A FEATHER","Billie Eilish",17,"6dOtVTDdiauQNBQEDOtlAB",["Fav
 ["Don't Let Me Down","The Chainsmokers, Daya",735,"1i1fxkWeaMmKEB4T7zqbzK",["Likes"]],
 ["Stitches","Shawn Mendes",736,"1WP1r7fuvRqZRnUaTi2I1Q",["Likes"]],
 ["One Call Away","Charlie Puth",737,"2uEJanMvnA1dXgX1ASnPQm",["Likes"]],
-["What I've Done","Linkin Park",298,"18lR4BzEs7e3qzc0KVkTpU",["Linkin Park"]],
-["Crawling","Linkin Park",299,"57BrRMwf9LrcmuOsyGilwr",["Linkin Park"]],
-["One Step Closer","Linkin Park",300,"3K4HG9evC7dg3N0R9cYqk4",["Linkin Park"]],
-["Faint","Linkin Park",301,"7AB0cUXnzuSlAnyHOqmrZr",["Linkin Park"]],
-["Papercut","Linkin Park",302,"1Vej0qeQ3ioKwpI6FUbRv1",["Linkin Park"]],
-["Bleed It Out","Linkin Park",303,"0UFDKFqW2oGspYeYqo9wjA",["Linkin Park"]],
-["Somewhere I Belong","Linkin Park",304,"3fjmSxt0PskST13CSdBUFx",["Linkin Park"]],
-["Breaking the Habit","Linkin Park",305,"3dxiWIBVJRlqh9xk144rf4",["Linkin Park"]],
-["ROADS UNTRAVELED","Linkin Park",306,"1dYw8HTRJnFpeEeMtXj99a",["Linkin Park"]],
-["The Catalyst","Linkin Park",307,"5bvgRxco3jgSZ3SP8rueDA",["Linkin Park"]],
-["New Divide","Linkin Park",308,"5Yg45DuQgNc1dRw11pixQi",["Linkin Park"]],
-["IN MY REMAINS","Linkin Park",309,"00KfIFi2TpAaQGPbRbFbKJ",["Linkin Park"]],
-["Don't Stay","Linkin Park",310,"2yss0n7KmvmSr4EHvjfFpn",["Linkin Park"]],
-["I'LL BE GONE","Linkin Park",311,"3cQGb2POE359G9WH81bF60",["Linkin Park"]],
-["The Emptiness Machine","Linkin Park",157,"2PnlsTsOTLE5jnBnNe2K0A",["Linkin Park"]],
+["What I've Done","Linkin Park",298,"18lR4BzEs7e3qzc0KVkTpU",["Hyper LP"]],
+["Crawling","Linkin Park",299,"57BrRMwf9LrcmuOsyGilwr",["Hyper LP"]],
+["One Step Closer","Linkin Park",300,"3K4HG9evC7dg3N0R9cYqk4",["Hyper LP"]],
+["Faint","Linkin Park",301,"7AB0cUXnzuSlAnyHOqmrZr",["Hyper LP"]],
+["Papercut","Linkin Park",302,"1Vej0qeQ3ioKwpI6FUbRv1",["Hyper LP"]],
+["Bleed It Out","Linkin Park",303,"0UFDKFqW2oGspYeYqo9wjA",["Hyper LP"]],
+["Somewhere I Belong","Linkin Park",304,"3fjmSxt0PskST13CSdBUFx",["Hyper LP"]],
+["Breaking the Habit","Linkin Park",305,"3dxiWIBVJRlqh9xk144rf4",["Hyper LP"]],
+["ROADS UNTRAVELED","Linkin Park",306,"1dYw8HTRJnFpeEeMtXj99a",["Hyper LP"]],
+["The Catalyst","Linkin Park",307,"5bvgRxco3jgSZ3SP8rueDA",["Hyper LP"]],
+["New Divide","Linkin Park",308,"5Yg45DuQgNc1dRw11pixQi",["Hyper LP"]],
+["IN MY REMAINS","Linkin Park",309,"00KfIFi2TpAaQGPbRbFbKJ",["Hyper LP"]],
+["Don't Stay","Linkin Park",310,"2yss0n7KmvmSr4EHvjfFpn",["Hyper LP"]],
+["I'LL BE GONE","Linkin Park",311,"3cQGb2POE359G9WH81bF60",["Hyper LP"]],
+["The Emptiness Machine","Linkin Park",157,"2PnlsTsOTLE5jnBnNe2K0A",["Hyper LP"]],
 ["Make It Out Alive - The Spider Within: A Spider-Verse Story","Malachiii",182,"7shT6hTBBFtP5zvOFOqFnr",["Spider-Verse"]],
 ["Am I Dreaming (Metro Boomin & A$AP Rocky, Roisee)","Metro Boomin, A$AP Rocky, Roisee",183,"6Ec5LeRzkisa5KJtwLfOoW",["Spider-Verse"]],
 ["What's Up Danger (with Black Caviar)","Blackway, Black Caviar",184,"5zsHmE2gO3RefVsPyw2e3T",["Spider-Verse"]],

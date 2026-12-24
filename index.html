@@ -21,19 +21,33 @@ li.on{background:var(--line)}
 #p{position:fixed;left:0;right:0;bottom:0;z-index:1;background:var(--hero);color:var(--hi);padding:10px 0}
 #p .w{display:flex;gap:10px;align-items:center}#f{flex:1;height:80px;border-radius:12px;background:#25101c}#p iframe{display:block;width:100%;border:0;height:80px;border-radius:12px;color-scheme:light}
 #p button{font:inherit;font-weight:600;height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
-@media(max-width:600px){#p .w{flex-wrap:wrap}#f{flex:1 0 100%;order:-1}#p button{flex:1}}
+@media(max-width:600px){#p .w{flex-wrap:wrap}#f{flex:1 0 100%;order:-1}#p button{flex:1;padding:0 4px}}
 li span{flex:1;overflow-wrap:anywhere}li b{display:block;font-weight:600}li small{font-size:14px;color:var(--dim)}
 li i{font-style:normal;font-size:14px;color:var(--dim);flex:none}li svg{flex:none;width:34px;height:34px}
 li i.Fav,li i.Likes{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:#ff6b5e;color:#2b0f1f}li i.Likes{background:#f3c6d3}
 #p button[aria-pressed=true]{background:#ff6b5e;color:#2b0f1f}
+#np{position:fixed;inset:0;z-index:2;background:var(--bg);overflow:hidden}#np[hidden]{display:none}.np-open{overflow:hidden}
+#bg{position:absolute;inset:-60px;background:center/cover;filter:blur(50px);opacity:.38}
+.n{position:relative;height:100%;overflow:auto}.g{max-width:1000px;margin:auto;padding:0 16px 24px}
+.top{display:flex;align-items:center;gap:12px;max-width:1000px;margin:auto;padding:12px 16px;font-weight:600}
+.top button{width:44px;height:44px;border:0;border-radius:50%;background:#0006;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+#art{display:block;width:min(100%,280px);aspect-ratio:1;margin:0 auto 18px;border-radius:12px;background:#0004;object-fit:cover}
+#np h2{font-size:26px;line-height:1.15;margin:0 0 4px;overflow-wrap:anywhere}#na{margin:0 0 22px;color:var(--dim)}#np h3{font-size:18px;margin:0 0 10px}
+.ly{background:#0006;border-radius:16px;padding:16px;margin-bottom:26px}#ly{position:relative;height:320px;overflow:auto;font-size:22px;font-weight:600;line-height:1.35}
+#ly button,#ly p{display:block;width:100%;margin:0;padding:7px 0;border:0;background:none;color:#ffeef08c;font:inherit;text-align:left;overflow-wrap:anywhere}
+#ly button{cursor:pointer}#ly button:hover,#ly .cur{color:#fff}#ly .plain,#ly p{color:var(--ink)}#ly .msg{font-size:16px;font-weight:400;color:var(--dim)}
+#ln{display:block;margin-top:10px;font-size:13px;color:var(--dim)}#u{margin:0}#u li{border-color:#ffffff1f}#um{color:var(--dim);margin:0}
+@media(min-width:801px){html:not(.big) .g{display:grid;grid-template-columns:340px 1fr;grid-template-rows:auto 1fr;column-gap:36px}html:not(.big) .ly{grid-column:2;grid-row:1/3;position:sticky;top:0;align-self:start}html:not(.big) #ly{height:calc(100vh - 290px);min-height:200px;font-size:28px}html:not(.big) #art{width:100%}}
 /* Phone with Chrome's "Desktop site" on: same layout as the phone view, zoomed to fill the wide page */
 .big .c input{flex-basis:100%}.big .c select,.big .c button{flex:1 1 140px}
-.big #p .w{flex-wrap:wrap}.big #f{flex:1 0 100%;order:-1}.big #p button{flex:1}.big h1{font-size:32px}
+.big #p .w{flex-wrap:wrap}.big #f{flex:1 0 100%;order:-1}.big #p button{flex:1;padding:0 4px}.big h1{font-size:32px}
 </style></head><body>
 <header><div class="w"><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#25101c"/><g fill="#ff6b5e"><rect x="109" y="169" width="30" height="72" rx="15"/><rect x="153" y="133" width="30" height="160" rx="15"/><rect x="197" y="139" width="30" height="200" rx="15"/><rect x="241" y="173" width="30" height="206" rx="15"/><rect x="285" y="139" width="30" height="200" rx="15"/><rect x="329" y="133" width="30" height="160" rx="15"/><rect x="373" y="169" width="30" height="72" rx="15"/></g></svg>My song player</h1><p>Tap a song to play it. When it ends, the next one starts.</p>
 <div class="c"><input id="q" type="search" placeholder="Find a song or artist" aria-label="Find a song or artist"><select id="t" aria-label="Show"><option value="">All songs</option><option value="Fav">Fav</option><option value="Likes">Likes</option></select><select id="a" aria-label="Artist"></select><select id="s" aria-label="Sort by"><option value="a">Artist A to Z</option><option value="t">Song A to Z</option><option value="d">Recently added</option></select><button id="k" disabled>Clear filters</button></div></div></header>
 <main class="w"><p id="n" aria-live="polite"></p><ul id="l"></ul></main>
-<div id="p"><div class="w"><button id="b">Previous</button><div id="f"><div></div></div><button id="x">Next</button><button id="r" aria-pressed="false">Shuffle</button></div></div>
+<section id="np" role="dialog" aria-label="Now playing" hidden><div id="bg"></div><div class="n"><div class="top"><button id="z" aria-label="Close now playing"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></button><span>Now playing</span></div>
+<div class="g"><div><img id="art" alt=""><h2 id="nt"></h2><p id="na"></p></div><div class="ly"><h3>Lyrics</h3><div id="ly" tabindex="0" aria-label="Lyrics"></div><small id="ln"></small></div><div><h3>Up next</h3><ul id="u"></ul><p id="um"></p></div></div></div></section>
+<div id="p"><div class="w"><button id="b">Previous</button><div id="f"><div></div></div><button id="x">Next</button><button id="r" aria-pressed="false">Shuffle</button><button id="o" aria-expanded="false" aria-controls="np">Lyrics</button></div></div>
 <script>
 {
 const D=[["BIRDS OF A FEATHER","Billie Eilish",17,"6dOtVTDdiauQNBQEDOtlAB","Fav"],
@@ -669,7 +683,7 @@ const draw=()=>{
  $('l').innerHTML=L.map(x=>`<li data-k="${x[3]}" class="${x[3]===cur?'on':''}"><button><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#ff6b5e"/><path d="M13.5 10.5v13l10-6.5z" fill="#2b0f1f"/></svg><span><b>${e(x[0])}</b><small>${e(x[1])}</small></span><i class="${x[4]}">${x[4]}</i></button></li>`).join('');
 };
 $('q').oninput=()=>redraw();// After a filter change, go back to the top of the new list.
-const redraw=()=>{draw();scrollTo(0,0);clearTimeout(wait);wait=setTimeout(ready,300)};
+const redraw=()=>{draw();S=[];plan();scrollTo(0,0);clearTimeout(wait);wait=setTimeout(ready,300)};
 $('s').onchange=$('a').onchange=redraw;
 // Artist list with song counts, limited to the chosen tag. Every artist on a shared song is listed.
 const artists=()=>{const t=$('t').value,was=$('a').value,n=new Map;
@@ -679,38 +693,87 @@ const artists=()=>{const t=$('t').value,was=$('a').value,n=new Map;
 $('t').onchange=()=>{artists();redraw()};
 $('k').onclick=()=>{$('q').value=$('t').value=$('a').value='';artists();redraw()};artists();
 // Spotify's player script lets the page start songs; without it, fall back to a plain embed.
-let C=null,plain=false,pos=0,live=false,shuffle=false,H=[],at=-1,cue='',wait=0;
+let C=null,plain=false,pos=0,dur=0,stamp=0,paused=true,live=false,shuffle=false,H=[],at=-1,S=[],cue='',wait=0,open=false;
+const by=new Map(D.map(x=>[x[3],x]));
 // Before anything is played, the bar holds the first song of the current list, ready to start.
-const ready=()=>{const k=L[0]?.[3];if(cur||!k||k===cue)return;cue=k;if(C)C.loadUri('spotify:track:'+k)};
-const start=()=>{pos=0;live=false;
+const ready=()=>{const k=L[0]?.[3];if(cur||!k||k===cue)return;cue=k;if(C)C.loadUri('spotify:track:'+k);now()};
+const start=()=>{pos=dur=0;paused=true;live=false;
  if(C){C.loadUri('spotify:track:'+cur);C.play()}
  else if(plain)$('f').innerHTML=`<iframe title="Spotify player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/track/${cur}"></iframe>`};
 const mark=()=>document.querySelectorAll('#l li').forEach(l=>l.classList.toggle('on',l.dataset.k===cur));
-const show=k=>{cur=k;mark();start()};
+const show=k=>{cur=k;mark();start();plan();now()};
 const play=k=>{if(!k)return;H=H.slice(0,at+1);H.push(k);at=H.length-1;show(k)};
-// Shuffle: Previous walks back through what was played; Next picks a song not yet played.
+// Shuffle: S holds the songs still to come, in random order, so "Up next" can show them. Previous walks back through H.
+const plan=()=>{if(shuffle){const all=new Set(L.map(x=>x[3])),seen=new Set(H);S=S.filter(k=>all.has(k)&&!seen.has(k));
+  const had=new Set(S),add=[...all].filter(k=>!seen.has(k)&&!had.has(k));
+  for(let i=add.length;i>1;){const j=Math.floor(Math.random()*i--);[add[i],add[j]]=[add[j],add[i]]}
+  S=S.concat(add)}
+ queue()};
+const next=()=>{if(shuffle)return H.slice(at+1).concat(S);
+ const k=L.map(x=>x[3]),i=k.indexOf(cur||cue);return i<0?k:k.slice(i+1).concat(k.slice(0,i))};
 const step=n=>{if(!L.length)return;
  if(shuffle){
   if(at+n>=0&&at+n<H.length){at+=n;show(H[at])}
   else if(n<0)return;
-  else{let o=L.filter(x=>!H.includes(x[3]));
-   if(!o.length){H=[cur];at=0;o=L.filter(x=>x[3]!==cur);if(!o.length)o=L}
-   play(o[Math.floor(Math.random()*o.length)][3])}
+  else{if(!S.length){H=cur?[cur]:[];at=H.length-1;plan()}play(S[0]||L[0][3])}
  }else{const i=L.findIndex(x=>x[3]===cur);play(L[i<0?0:(i+n+L.length)%L.length][3])}
- document.querySelector('li.on')?.scrollIntoView({block:'center'})};
-$('r').onclick=()=>{shuffle=!shuffle;$('r').setAttribute('aria-pressed',shuffle);H=cur?[cur]:[];at=H.length-1;if(shuffle&&!cur)step(1)};
+ document.querySelector('#l li.on')?.scrollIntoView({block:'center'})};
+$('r').onclick=()=>{shuffle=!shuffle;$('r').setAttribute('aria-pressed',shuffle);H=cur?[cur]:[];at=H.length-1;S=[];plan();if(shuffle&&!cur){step(1);openNow()}};
+// ---- Now playing page: cover, lyrics, up next ----
+const queue=()=>{if(!open)return;const n=next();
+ $('u').innerHTML=n.slice(0,30).map(k=>{const x=by.get(k);return `<li data-k="${k}"><button><span><b>${e(x[0])}</b><small>${e(x[1])}</small></span><i class="${x[4]}">${x[4]}</i></button></li>`}).join('');
+ $('um').textContent=n.length>30?`and ${n.length-30} more`:n.length?'':shuffle?'All songs played. Next starts a new shuffle.':'No other songs in this list.'};
+const arts=new Map,words=new Map;let shown='',lines=[],sync=false,line=-1,hold=0,picked;
+const get=(m,k,u)=>{if(!m.has(k)){const p=fetch(u).then(r=>r.ok?r.json():Promise.reject(r.status));p.catch(()=>m.delete(k));m.set(k,p)}return m.get(k)};
+const now=()=>{const k=cur||cue,x=by.get(k);if(!open||!x||k===shown)return;shown=k;
+ $('nt').textContent=x[0];$('na').textContent=x[1];$('art').removeAttribute('src');$('bg').style.backgroundImage='';
+ document.querySelector('.n').scrollTop=0;say('Looking for lyrics…');
+ get(arts,k,'https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/track/'+k)).then(d=>{if(shown!==k||!/^https:\/\//.test(d.thumbnail_url))return;
+  const u=d.thumbnail_url.replace('ab67616d00001e02','ab67616d0000b273');$('art').src=u;$('bg').style.backgroundImage=`url("${encodeURI(u)}")`}).catch(()=>{});
+ const t=x[0].replace(/\s*[(\[].*?[)\]]/g,'').replace(/\s+-\s+.*$/,'').trim()||x[0];
+ get(words,k,'https://lrclib.net/api/search?'+new URLSearchParams({track_name:t,artist_name:x[1].split(', ')[0]})).then(()=>{if(shown===k)lyrics()}).catch(()=>{if(shown===k)say('Lyrics could not be loaded. Check your internet and play the song again.')})};
+const say=s=>{lines=[];sync=false;line=-1;picked=undefined;$('ly').innerHTML=`<p class="msg">${e(s)}</p>`;$('ln').textContent=''};
+// Pick the version closest in length to what Spotify is playing. Previews start mid-song, so they get no timing.
+const lyrics=async()=>{const k=shown,p=words.get(k);if(!p)return;let r;try{r=await p}catch{return}if(shown!==k)return;
+ const full=k===cur&&dur>31000,gap=v=>full?Math.abs(v.duration-dur/1000):0,cost=v=>(v.syncedLyrics?0:20)+Math.min(gap(v),60);
+ const v=r.filter(v=>v.syncedLyrics||v.plainLyrics).sort((a,b)=>cost(a)-cost(b))[0];
+ if(!v)return say(r.some(v=>v.instrumental)?'This one is instrumental.':'No lyrics found for this song.');
+ const timed=!!v.syncedLyrics&&full&&gap(v)<=7;if(picked===v.id+'/'+timed)return;
+ lines=v.syncedLyrics?v.syncedLyrics.split('\n').flatMap(s=>{const w=s.replace(/\[[\d:.]+\]/g,'').trim();return [...s.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)].map(m=>[m[1]*60+ +m[2],w])}).sort((a,b)=>a[0]-b[0]):v.plainLyrics.split('\n').map(w=>[0,w]);
+ picked=v.id+'/'+timed;sync=timed;line=-1;hold=0;
+ $('ly').innerHTML=lines.map(([t,w],i)=>timed?`<button data-i="${i}">${e(w)||'♪'}</button>`:`<p>${e(w)||'&nbsp;'}</p>`).join('');$('ly').scrollTop=0;
+ $('ln').textContent='Lyrics from LRCLIB'+(timed?'. Tap a line to jump there.':dur&&!full&&k===cur?'. They follow the song only when the full song plays, not a preview.':'')};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+setInterval(()=>{if(!open||!sync||!lines.length)return;const t=(pos+(paused?0:performance.now()-stamp))/1000+.2;
+ let i=-1;while(i+1<lines.length&&lines[i+1][0]<=t)i++;if(i===line)return;
+ const b=$('ly'),c=b.children;c[line]?.classList.remove('cur');line=i;if(i<0)return;c[i].classList.add('cur');
+ if(performance.now()>hold)b.scrollTo({top:c[i].offsetTop-b.clientHeight/2+c[i].offsetHeight/2,behavior:calm.matches?'auto':'smooth'})},200);
+['wheel','touchmove'].forEach(v=>$('ly').addEventListener(v,()=>{hold=performance.now()+4000},{passive:true}));
+$('ly').onclick=v=>{const b=v.target.closest('button');if(b&&C){C.seek(lines[b.dataset.i][0]);hold=0}};
+const vis=o=>{open=o;$('np').hidden=!o;$('o').setAttribute('aria-expanded',o);document.documentElement.classList.toggle('np-open',o);
+ document.querySelector('header').inert=document.querySelector('main').inert=o;if(o){shown='';now();queue();$('z').focus({preventScroll:true})}else $('o').focus({preventScroll:true})};
+// The phone's Back button (and Escape) closes this page. CloseWatcher does that without history entries, which would also rewind the Spotify frame.
+let W=null;
+const closeNow=()=>{if(W)W.close();else if(open)vis(false)};
+const openNow=()=>{if(open)return;vis(true);if(window.CloseWatcher)try{W=new CloseWatcher();W.onclose=()=>{W=null;if(open)vis(false)}}catch{W=null}};
+addEventListener('keydown',v=>{if(v.key==='Escape'&&!W)closeNow()});
+$('z').onclick=closeNow;$('o').onclick=()=>open?closeNow():openNow();
+$('u').onclick=v=>{const b=v.target.closest('button');if(b)play(b.parentNode.dataset.k)};
 window.onSpotifyIframeApiReady=api=>{ready();api.createController($('f').firstElementChild,{uri:'spotify:track:'+(cur||cue||D[0][3]),width:'100%',height:80},c=>{
- C=c;if(cur)c.play();
-// Ignore messages until the new song is ready, so the old song's last ones can't skip twice.
- c.addListener('ready',()=>{pos=0;live=true});
+ C=c;
+ // Swap songs without adding browser history, so Back never rewinds the player to an old song.
+ let up=false;const f=c.iframeElement;if(f)Object.defineProperty(f,'src',{configurable:true,get:()=>f.getAttribute('src'),set:u=>{if(up)f.contentWindow.location.replace(u);else f.setAttribute('src',u)}});
+ if(cur)c.play();
+ // Ignore messages until the new song is ready, so the old song's last ones can't skip twice.
+ c.addListener('ready',()=>{pos=0;live=up=true});
  c.addListener('playback_update',({data:d})=>{
   if(!live||!d.duration)return;
-  const ended=d.position>=d.duration||(d.isPaused&&d.position===0&&d.duration-pos<1500);
-  pos=d.position;
-  if(ended)step(1)});
- c.addListener('playback_started',()=>{if(!cur){cur=cue;H=[cue];at=0;mark()}})})};
+  const ended=d.position>=d.duration||(d.isPaused&&d.position===0&&d.duration-pos<1500),fresh=dur!==d.duration;
+  pos=d.position;dur=d.duration;stamp=performance.now();paused=d.isPaused||d.isBuffering;
+  if(ended)step(1);else if(fresh&&open)lyrics()});
+ c.addListener('playback_started',()=>{if(!cur){cur=cue;H=[cue];at=0;mark();plan();openNow()}})})};
 {const s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.onerror=()=>{plain=true;if(cur)start()};document.head.append(s)}
-$('l').addEventListener('click',v=>{const b=v.target.closest('button');if(b)play(b.parentNode.dataset.k)});
+$('l').addEventListener('click',v=>{const b=v.target.closest('button');if(b){play(b.parentNode.dataset.k);openNow()}});
 $('b').onclick=()=>step(-1);$('x').onclick=()=>step(1);
 draw();
 // A phone in "Desktop site" mode reports a page about 980px wide on a tall touch screen. Zoom it back to phone size.
@@ -719,7 +782,7 @@ const big=()=>{const r=document.documentElement,w=r.clientWidth,on=matchMedia('(
 // Small screens: let the title scroll away and keep only the search and filters in view.
 const stick=()=>{big();const t=document.querySelector('header'),c=t.querySelector('.c'),T=t.getBoundingClientRect(),z=T.height/t.offsetHeight,
  hide=innerWidth<=800||innerHeight<=600||document.documentElement.classList.contains('big')?(c.getBoundingClientRect().top-T.top)/z-14:0;
- t.style.top=-hide+'px';document.body.style.paddingBottom=$('p').offsetHeight+'px';document.documentElement.style.scrollPadding=(t.offsetHeight-hide+8)*z+'px 0 '+($('p').offsetHeight+8)*z+'px'};
+ t.style.top=-hide+'px';$('np').style.bottom=$('p').offsetHeight+'px';document.body.style.paddingBottom=$('p').offsetHeight+'px';document.documentElement.style.scrollPadding=(t.offsetHeight-hide+8)*z+'px 0 '+($('p').offsetHeight+8)*z+'px'};
 new ResizeObserver(stick).observe(document.querySelector('header'));new ResizeObserver(stick).observe($('p'));addEventListener('resize',stick);
 }
 </script>

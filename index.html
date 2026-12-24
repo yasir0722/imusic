@@ -43,16 +43,17 @@ li i.Fav,li i.Likes{font-size:13px;font-weight:600;padding:2px 10px;border-radiu
 #np.full .top,#np.full .g>div:not(.ly),#np.full .lh h3{display:none}#np.full #lt{display:block}#np.full .n{overflow:hidden}#np.full .g{display:block;height:100%;padding:0}
 #np.full .ly{position:static;height:100%;margin:0;border-radius:0;background:#0004;display:flex;flex-direction:column}#np.full #ly{flex:1;height:auto;min-height:0;font-size:28px}
 @media(min-width:801px){html:not(.big) #np.full .g{max-width:none}html:not(.big) #np.full .ly{padding:20px max(24px,calc(50vw - 460px))}html:not(.big) #np.full #ly{font-size:40px}}
+#o{min-width:82px}@media(max-width:600px){#o{min-width:0}}.big #o{min-width:0}
 /* Phone with Chrome's "Desktop site" on: same layout as the phone view, zoomed to fill the wide page */
 .big .c input{flex-basis:100%}.big .c select,.big .c button{flex:1 1 140px}
 .big #p .w{flex-wrap:wrap}.big #f{flex:1 0 100%;order:-1}.big #p button{flex:1;padding:0 4px}.big h1{font-size:32px}
 </style></head><body>
 <header><div class="w"><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#25101c"/><g fill="#ff6b5e"><rect x="109" y="169" width="30" height="72" rx="15"/><rect x="153" y="133" width="30" height="160" rx="15"/><rect x="197" y="139" width="30" height="200" rx="15"/><rect x="241" y="173" width="30" height="206" rx="15"/><rect x="285" y="139" width="30" height="200" rx="15"/><rect x="329" y="133" width="30" height="160" rx="15"/><rect x="373" y="169" width="30" height="72" rx="15"/></g></svg>My song player</h1><p>Tap a song to play it. When it ends, the next one starts.</p>
-<div class="c"><input id="q" type="search" placeholder="Find a song or artist" aria-label="Find a song or artist"><select id="t" aria-label="Show"><option value="">All songs</option><option value="Fav">Fav</option><option value="Likes">Likes</option></select><select id="a" aria-label="Artist"></select><select id="s" aria-label="Sort by"><option value="a">Artist A to Z</option><option value="t">Song A to Z</option><option value="d">Recently added</option></select><button id="k" disabled>Clear filters</button></div></div></header>
+<div class="c"><input id="q" autocomplete="off" type="search" placeholder="Find a song or artist" aria-label="Find a song or artist"><select id="t" autocomplete="off" aria-label="Show"><option value="">All songs</option><option value="Fav">Fav</option><option value="Likes" selected>Likes</option></select><select id="a" autocomplete="off" aria-label="Artist"></select><select id="s" autocomplete="off" aria-label="Sort by"><option value="a">Artist A to Z</option><option value="t">Song A to Z</option><option value="d">Recently added</option></select><button id="k" disabled>Clear filters</button></div></div></header>
 <main class="w"><p id="n" aria-live="polite"></p><ul id="l"></ul></main>
 <section id="np" role="dialog" aria-label="Now playing" hidden><div id="bg"></div><div class="n"><div class="top"><button id="z" aria-label="Close now playing"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></button><span>Now playing</span></div>
 <div class="g"><div><img id="art" alt=""><h2 id="nt"></h2><p id="na"></p></div><div class="ly"><div class="lh"><h3>Lyrics</h3><p id="lt"></p><button id="w" aria-pressed="false" aria-label="Full screen lyrics"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="grow" d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/><path class="shrink" d="M17 9h-6V3M3 11h6v6M11 9l6-6M9 11l-6 6"/></svg></button></div><div id="ly" tabindex="0" aria-label="Lyrics"></div><small id="ln"></small></div><div><h3>Up next</h3><ul id="u"></ul><p id="um"></p></div></div></div></section>
-<div id="p"><div class="w"><button id="b">Previous</button><div id="f"><div></div></div><button id="x">Next</button><button id="r" aria-pressed="false">Shuffle</button><button id="o" aria-expanded="false" aria-controls="np">Lyrics</button></div></div>
+<div id="p"><div class="w"><button id="b">Previous</button><div id="f"><div></div></div><button id="x">Next</button><button id="r" aria-pressed="false">Shuffle</button><button id="o">Lyrics</button></div></div>
 <script>
 {
 const D=[["BIRDS OF A FEATHER","Billie Eilish",17,"6dOtVTDdiauQNBQEDOtlAB","Fav"],
@@ -760,7 +761,7 @@ let V=null;
 const wide=o=>{$('np').classList.toggle('full',o);$('w').setAttribute('aria-pressed',o);$('ly').children[line]?.classList.remove('cur');line=-1;hold=0;
  if(!o){const v=V;V=null;v?.destroy()}else if(window.CloseWatcher)try{V=new CloseWatcher();V.onclose=()=>{V=null;wide(false)}}catch{V=null}};
 $('w').onclick=()=>wide(!$('np').classList.contains('full'));
-const vis=o=>{if(!o)wide(false);open=o;$('np').hidden=!o;$('o').setAttribute('aria-expanded',o);document.documentElement.classList.toggle('np-open',o);
+const vis=o=>{if(!o)wide(false);open=o;$('np').hidden=!o;$('o').textContent=o?'Home':'Lyrics';document.documentElement.classList.toggle('np-open',o);
  document.querySelector('header').inert=document.querySelector('main').inert=o;if(o){shown='';now();queue();$('z').focus({preventScroll:true})}else $('o').focus({preventScroll:true})};
 // The phone's Back button (and Escape) closes this page. CloseWatcher does that without history entries, which would also rewind the Spotify frame.
 let W=null;
